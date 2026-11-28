@@ -540,9 +540,20 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface FrontPage {
   id: number;
-  layout?: HeroBannerBlockType[] | null;
+  layout?: (HeroBannerBlockType | ReviewsBlockType)[] | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ReviewsBlockType".
+ */
+export interface ReviewsBlockType {
+  title: string;
+  reviews: (number | Review)[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'reviews-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -553,6 +564,7 @@ export interface FrontPageSelect<T extends boolean = true> {
     | T
     | {
         'hero-banner-block'?: T | HeroBannerBlockTypeSelect<T>;
+        'reviews-block'?: T | ReviewsBlockTypeSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -567,6 +579,16 @@ export interface HeroBannerBlockTypeSelect<T extends boolean = true> {
   description?: T;
   image?: T;
   event?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ReviewsBlockType_select".
+ */
+export interface ReviewsBlockTypeSelect<T extends boolean = true> {
+  title?: T;
+  reviews?: T;
   id?: T;
   blockName?: T;
 }

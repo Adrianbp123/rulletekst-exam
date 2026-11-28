@@ -1,6 +1,7 @@
 import config from "@payload-config"
 import { getPayload } from "payload"
 import HeroBanner from "@/components/frontpage/HeroBanner"
+import ReviewsSection from "@/components/frontpage/ReviewsSection";
 
 /**
  * Henter innholdet til forsiden fra Payload og viser
@@ -30,6 +31,14 @@ export default async function HomePage() {
             block={block}
             />
           );
+
+          case "reviews-block":
+            return (
+              <ReviewsSection
+              key={block.id}
+              block={block}
+              />
+            )
 
           default:
             return null;
