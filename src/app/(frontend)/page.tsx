@@ -1,10 +1,40 @@
+import config from "@payload-config"
+import { getPayload } from "payload"
+import HeroBanner from "@/components/frontpage/HeroBanner"
+
+/**
+ * Henter innholdet til forsiden fra Payload og viser
+ * blokkene i rekkefølgen filmklubben har valgt.
+ */
 export default async function HomePage() {
+
+  const payload = await getPayload({ config });
+
+  const page = await payload.findGlobal({
+    slug: "front-page",
+  });
+
+  const blocks = page.layout ?? [];
+
   return (
     <main>
       <h1>Filmklubben Rulletekst</h1>
-      <p>
-        Filmen er slutt. Samtalen begynner.
-      </p>
+
+      {blocks.map((block) => {
+        // Viser riktig komponent basert på blokktypen.
+        switch (block.blockType) {
+          case "hero-banner-block":
+          return (
+            <HeroBanner
+            key={block.id}
+            block={block}
+            />
+          );
+
+          default:
+            return null;
+        }
+      })}
     </main>
   )
 }
