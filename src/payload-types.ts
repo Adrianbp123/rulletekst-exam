@@ -67,6 +67,8 @@ export interface Config {
   };
   blocks: {
     'hero-banner-block': HeroBannerBlockType;
+    'reviews-block': ReviewsBlockType;
+    'articles-block': ArticlesBlockType;
   };
   collections: {
     users: User;
@@ -222,32 +224,14 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "articles".
+ * via the `definition` "ReviewsBlockType".
  */
-export interface Article {
-  id: number;
+export interface ReviewsBlockType {
   title: string;
-  coverImage?: (number | null) | Media;
-  subtitle: string;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  author: number | User;
-  publishedAt: string;
-  updatedAt: string;
-  createdAt: string;
+  reviews: (number | Review)[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'reviews-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -281,6 +265,46 @@ export interface Review {
     [k: string]: unknown;
   };
   coverImage?: (number | null) | Media;
+  publishedAt: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticlesBlockType".
+ */
+export interface ArticlesBlockType {
+  title: string;
+  articles: (number | Article)[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'articles-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "articles".
+ */
+export interface Article {
+  id: number;
+  title: string;
+  coverImage?: (number | null) | Media;
+  subtitle: string;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  author: number | User;
   publishedAt: string;
   updatedAt: string;
   createdAt: string;
@@ -540,20 +564,9 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface FrontPage {
   id: number;
-  layout?: (HeroBannerBlockType | ReviewsBlockType)[] | null;
+  layout?: (HeroBannerBlockType | ReviewsBlockType | ArticlesBlockType)[] | null;
   updatedAt?: string | null;
   createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ReviewsBlockType".
- */
-export interface ReviewsBlockType {
-  title: string;
-  reviews: (number | Review)[];
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'reviews-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -565,6 +578,7 @@ export interface FrontPageSelect<T extends boolean = true> {
     | {
         'hero-banner-block'?: T | HeroBannerBlockTypeSelect<T>;
         'reviews-block'?: T | ReviewsBlockTypeSelect<T>;
+        'articles-block'?: T | ArticlesBlockTypeSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -589,6 +603,16 @@ export interface HeroBannerBlockTypeSelect<T extends boolean = true> {
 export interface ReviewsBlockTypeSelect<T extends boolean = true> {
   title?: T;
   reviews?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticlesBlockType_select".
+ */
+export interface ArticlesBlockTypeSelect<T extends boolean = true> {
+  title?: T;
+  articles?: T;
   id?: T;
   blockName?: T;
 }

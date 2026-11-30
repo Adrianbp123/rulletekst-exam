@@ -14,6 +14,8 @@ import { Events } from './collections/Events';
 import { Registrations } from './collections/Registrations';
 
 import { HeroBannerBlock } from './blocks/HeroBannerBlock';
+import { ReviewsBlock } from './blocks/ReviewsBlock';
+import { ArticlesBlock } from './blocks/ArticlesBlock';
 import { FrontPage } from './globals/FrontPage';
 
 const filename = fileURLToPath(import.meta.url);
@@ -40,7 +42,9 @@ const collections: CollectionConfig[] = [
  * Legg blokker inn i dette arrayet for å inkludere dem.
  */
 const blocks: Block[] = [
-  HeroBannerBlock
+  HeroBannerBlock,
+  ReviewsBlock,
+  ArticlesBlock
 ];
 
 
