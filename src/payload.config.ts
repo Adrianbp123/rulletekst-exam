@@ -1,7 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import path from 'path';
-import { Block, buildConfig, CollectionConfig } from 'payload';
+import { Block, buildConfig, CollectionConfig, GlobalConfig } from 'payload';
 import { fileURLToPath } from 'url';
 import sharp from 'sharp';
 import { migrations } from "./migrations";
@@ -12,6 +12,11 @@ import { Articles } from './collections/Articles';
 import { Reviews } from './collections/Reviews';
 import { Events } from './collections/Events';
 import { Registrations } from './collections/Registrations';
+
+import { HeroBannerBlock } from './blocks/HeroBannerBlock';
+import { ReviewsBlock } from './blocks/ReviewsBlock';
+import { ArticlesBlock } from './blocks/ArticlesBlock';
+import { FrontPage } from './globals/FrontPage';
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -36,7 +41,16 @@ const collections: CollectionConfig[] = [
  * Blokker
  * Legg blokker inn i dette arrayet for å inkludere dem.
  */
-const blocks: Block[] = [];
+const blocks: Block[] = [
+  HeroBannerBlock,
+  ReviewsBlock,
+  ArticlesBlock
+];
+
+
+const globals: GlobalConfig[] = [
+  FrontPage
+];
 
 
 
@@ -55,6 +69,7 @@ export default buildConfig({
   },
   blocks,
   collections,
+  globals,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
