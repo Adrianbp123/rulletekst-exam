@@ -1,0 +1,72 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import styles from "./Header.module.css";
+
+/**
+ * Felles header.
+ */
+export default function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
+  return (
+    <header>
+      <Link href="/" onClick={closeMenu}>
+      Rulletekst
+      </Link>
+
+      <button
+        type="button"
+        onClick={() => setIsMenuOpen(!isMenuOpen)}
+        aria-expanded={isMenuOpen}
+        aria-controls="main-nav"
+        aria-label={isMenuOpen ? "Lukk meny" : "Åpne meny"}
+        className={styles.menuButton}
+      >
+        <span className={styles.hamburgerLine} aria-hidden="true"></span>
+        <span className={styles.hamburgerLine} aria-hidden="true"></span>
+        <span className={styles.hamburgerLine} aria-hidden="true"></span>
+      </button>
+
+      <nav
+        id="main-nav"
+        aria-label="Hovedmeny"
+        className={`${styles.nav} ${isMenuOpen ? styles.open : ""}`}
+      >
+        <ul>
+          <li>
+            <Link href="/" onClick={closeMenu}>
+              Forside
+            </Link>
+          </li>
+          <li>
+            <Link href="/articles" onClick={closeMenu}>
+              Artikler
+            </Link>
+          </li>
+          <li>
+            <Link href="/reviews" onClick={closeMenu}>
+              Filmanmeldelser
+            </Link>
+          </li>
+          <li>
+            <Link href="/events" onClick={closeMenu}>
+              Filmkvelder
+            </Link>
+          </li>
+        </ul>
+      </nav>
+
+      {isMenuOpen && (
+        <div
+          className={styles.overlay}
+          onClick={closeMenu}
+          aria-hidden="true"
+        ></div>
+      )}
+    </header>
+  );
+}
