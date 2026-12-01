@@ -13,8 +13,9 @@ export default function Header() {
     setIsMenuOpen(false);
   };
   return (
-    <header>
-      <Link href="/" onClick={closeMenu}>
+    <header className={styles.header}>
+        <div className={`container ${styles.headerContent}`}>
+      <Link href="/" onClick={closeMenu} className={styles.logo}>
       Rulletekst
       </Link>
 
@@ -67,6 +68,7 @@ export default function Header() {
           aria-hidden="true"
         ></div>
       )}
+      </div>
     </header>
   );
 }

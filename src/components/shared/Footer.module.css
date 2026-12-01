@@ -1,0 +1,11 @@
+.footer {
+    background-color: var(--secondary-color);
+    color: var(--muted-color);
+
+    padding-block: 2rem;
+    text-align: center;
+}
+
+.footer p {
+    font-size: var(--text-sm);
+}
