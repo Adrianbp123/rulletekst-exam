@@ -1,0 +1,83 @@
+.nav {
+    display: none;
+}
+
+
+.nav.open {
+    display: block;
+    background-color: white;
+}
+
+.menuButton {
+    display: block;
+}
+
+.nav,
+.menuButton {
+    position: relative;
+    z-index: 20;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.35);
+    z-index: 10;
+}
+
+/* HAMBURGER MENY */
+
+.menuButton {
+    width: 44px;
+    height: 44px;
+
+    position: relative;
+    z-index: 250;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hamburgerLine {
+    width: 24px;
+    height: 2px;
+    background-color: currentColor;
+    border-radius: 2px;
+
+    transition: 
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.menuButton[aria-expanded="true"] .hamburgerLine:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menuButton[aria-expanded="true"] .hamburgerLine:nth-child(2) {
+    opacity: 0;
+}
+
+.menuButton[aria-expanded="true"] .hamburgerLine:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+
+@media (min-width: 768px) {
+
+    .nav {
+        display: block;
+    }
+
+    .menuButton {
+        display: none;
+    }
+
+}
