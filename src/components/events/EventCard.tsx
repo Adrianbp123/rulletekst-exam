@@ -2,6 +2,7 @@ import type { Event } from "@/payload-types";
 import Image from "next/image";
 import styles from "./EventCard.module.css";
 import Link from "next/link";
+import { CalendarDays, MapPin } from "lucide-react";
 
 type EventCardProps = {
     event: Event;
@@ -36,9 +37,24 @@ export default function EventCard({ event }: EventCardProps) {
             )}
 
             <div className={styles.content}>
+
+                <span className={styles.category}>Filmkveld</span>
+
                 <h2 className={styles.title}>{event.title}</h2>
-                <time dateTime={eventDate}>{formattedDate}</time>
-                <p>{event.location}</p>
+
+                <div className={styles.info}>
+                    <p className={styles.date}>
+                        <CalendarDays size={18} aria-hidden="true" />
+                        <time dateTime={event.eventDate}>
+                            {formattedDate}
+                        </time>
+                    </p>
+
+                    <p className={styles.location}>
+                        <MapPin size={18} aria-hidden="true" />
+                        {event.location}
+                    </p>
+                </div>
             </div>
             </Link>
         </article>

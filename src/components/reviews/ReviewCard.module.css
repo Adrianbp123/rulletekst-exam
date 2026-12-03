@@ -2,8 +2,6 @@
 
   background-color: var(--card-color);
   width: 100%;
-  max-width: 380px;
-  margin-inline: auto;
   border-radius: 4px;  
 
   border: 1px solid transparent;
@@ -38,13 +36,6 @@
     margin-bottom: 0.5rem;
 }
 
-.subtitle {
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--muted-text);
-}
-
-
 
 .content {
     padding: 1.25rem;
@@ -74,8 +65,3 @@
 }
 
 
-@media (min-width: 768px) {
-    .subtitle {
-        font-size: 1rem;
-    }
-}
