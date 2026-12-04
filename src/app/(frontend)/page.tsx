@@ -3,6 +3,8 @@ import { getPayload } from "payload"
 import HeroBanner from "@/components/frontpage/HeroBanner"
 import ReviewsSection from "@/components/frontpage/ReviewsSection";
 import ArticlesSection from "@/components/frontpage/ArticlesSection";
+import IntroSection from "@/components/frontpage/IntroSection";
+
 
 /**
  * Henter innholdet til forsiden fra Payload og viser
@@ -31,12 +33,20 @@ export default async function HomePage() {
             />
           );
 
+          case "intro-block":
+          return (
+            <IntroSection
+            key={block.id}
+            block={block}
+            />
+          );
+
           case "reviews-block":
             return (
               <ReviewsSection
               key={block.id}
               block={block}
-              />
+              />    
             );
 
             case "articles-block":

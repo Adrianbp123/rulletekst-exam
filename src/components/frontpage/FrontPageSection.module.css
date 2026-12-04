@@ -1,0 +1,52 @@
+.section {
+    padding-block: 2.5;
+}
+
+
+.sectionHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.sectionHeader a {
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: 0.6s ease;
+}
+
+
+
+.link svg {
+    transition: transform 0.6s ease
+}
+
+.link:hover svg {
+    transform: rotate(-405deg);
+}
+
+.link:hover {
+    color: var(--primary-hover);
+}
+
+@media (min-width: 768px) {
+    .section {
+        padding-block: 3.5rem;
+    }
+
+
+
+    .sectionHeader {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+}
