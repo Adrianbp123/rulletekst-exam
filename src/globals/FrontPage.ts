@@ -2,6 +2,7 @@ import { HeroBannerBlock } from "@/blocks/HeroBannerBlock";
 import type { GlobalConfig } from "payload";
 import { ReviewsBlock } from "@/blocks/ReviewsBlock";
 import { ArticlesBlock } from "@/blocks/ArticlesBlock";
+import { IntroBlock } from "@/blocks/IntroBlock";
 
 /**
  * Global for forsiden med blokker som filmklubben
@@ -18,7 +19,7 @@ export const FrontPage: GlobalConfig = {
             name: "layout",
             label: "Innhold",
             type: "blocks",
-            blocks: [HeroBannerBlock, ReviewsBlock, ArticlesBlock]
+            blocks: [HeroBannerBlock, ReviewsBlock, ArticlesBlock, IntroBlock]
         },
     ],
 };

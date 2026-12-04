@@ -3,6 +3,7 @@ import { getPayload } from "payload"
 import HeroBanner from "@/components/frontpage/HeroBanner"
 import ReviewsSection from "@/components/frontpage/ReviewsSection";
 import ArticlesSection from "@/components/frontpage/ArticlesSection";
+import IntroSection from "@/components/frontpage/IntroSection";
 
 
 /**
@@ -27,6 +28,14 @@ export default async function HomePage() {
           case "hero-banner-block":
           return (
             <HeroBanner
+            key={block.id}
+            block={block}
+            />
+          );
+
+          case "intro-block":
+          return (
+            <IntroSection
             key={block.id}
             block={block}
             />
