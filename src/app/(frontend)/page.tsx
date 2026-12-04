@@ -4,6 +4,7 @@ import HeroBanner from "@/components/frontpage/HeroBanner"
 import ReviewsSection from "@/components/frontpage/ReviewsSection";
 import ArticlesSection from "@/components/frontpage/ArticlesSection";
 
+
 /**
  * Henter innholdet til forsiden fra Payload og viser
  * blokkene i rekkefølgen filmklubben har valgt.
@@ -36,7 +37,7 @@ export default async function HomePage() {
               <ReviewsSection
               key={block.id}
               block={block}
-              />
+              />    
             );
 
             case "articles-block":
