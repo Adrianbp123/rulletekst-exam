@@ -1,6 +1,6 @@
 import type { IntroBlockType } from "@/payload-types";
-import { Span } from "next/dist/trace";
 import Image from "next/image";
+import styles from "./IntroSection.module.css"
 
 type IntroSectionProps = {
     block: IntroBlockType;
@@ -16,13 +16,15 @@ export default function IntroSection({ block }: IntroSectionProps) {
     const { label, title, description, image } = block;
 
     return (
-        <section className="container">
-            <div>
-                {label && <span>{label}</span>}
+        <section className={`container ${styles.section}`}>
+            <div className={styles.layout}>
+                <div className={styles.content}>
+                {label && <span className={styles.label}>{label}</span>}
 
-                <h2>{title}</h2>
+                <h2 className={styles.title}>{title}</h2>
 
-                <p>{description}</p>
+                <p className={styles.description}>{description}</p>
+                
             </div>
 
             {typeof image === "object" && image?.url && (
@@ -31,8 +33,10 @@ export default function IntroSection({ block }: IntroSectionProps) {
                 alt={image.alt}
                 width={600}
                 height={400}
+                className={styles.image}
              />
             )}
+            </div>
         </section>
     )
 }
