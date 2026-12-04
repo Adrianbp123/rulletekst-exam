@@ -20,8 +20,6 @@ export default async function HomePage() {
 
   return (
     <main>
-      <h1>Filmklubben Rulletekst</h1>
-
       {blocks.map((block) => {
         // Viser riktig komponent basert på blokktypen.
         switch (block.blockType) {

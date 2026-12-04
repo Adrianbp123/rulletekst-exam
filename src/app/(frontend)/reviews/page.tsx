@@ -22,7 +22,7 @@ export default async function ReviewsPage() {
         {reviews.docs.length === 0 ? (
             <p>Ingen filmanmeldelser er opprettet enda.</p>
         ) : (
-            <ContentGrid>
+            <ContentGrid variant="reviews">
                 {reviews.docs.map((review) => (
                     <ReviewCard key={review.id} review={review} />
                 ))}

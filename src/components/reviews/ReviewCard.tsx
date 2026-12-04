@@ -3,9 +3,21 @@ import Image from "next/image";
 import styles from "./ReviewCard.module.css";
 import Link from "next/link";
 
+import { Dice1, Dice2, Dice3, Dice4, Dice5, Dice6 } from "lucide-react";
+
+
 type ReviewCardProps = {
     review: Review;
-}
+};
+
+const diceIcons = {
+    "1": Dice1,
+    "2": Dice2,
+    "3": Dice3,
+    "4": Dice4,
+    "5": Dice5,
+    "6": Dice6,
+};
 
 
 /**
@@ -17,6 +29,7 @@ type ReviewCardProps = {
 
 export default function ReviewCard({ review }: ReviewCardProps) {
     const coverImage = review.coverImage;
+    const DiceIcon = diceIcons[review.rating];
 
     return (
         <article className={styles.card}>
@@ -32,8 +45,12 @@ export default function ReviewCard({ review }: ReviewCardProps) {
             )}
 
             <div className={styles.content}>
+                <span className={styles.category}>Filmanmeldelse</span>
                 <h2 className={styles.title}>{review.title}</h2>
-                <p className={styles.rating}>Terningkast: {review.rating}/6</p>
+                <p className={styles.rating}>
+                    <DiceIcon size={26} aria-hidden="true" />
+                    Terningkast: {review.rating}/6
+                    </p>
             </div>
             </Link>
         </article>

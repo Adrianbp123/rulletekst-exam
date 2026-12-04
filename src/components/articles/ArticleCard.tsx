@@ -29,7 +29,10 @@ export default function ArticleCard({ article }: ArticleCardProps) {
         />
       )}
 
+   
+
       <div className={styles.content}>
+        <span className={styles.category}>Artikkel</span>
         <h2 className={styles.title}>{article.title}</h2>
         <p className={styles.subtitle}>{article.subtitle}</p>
       </div>
