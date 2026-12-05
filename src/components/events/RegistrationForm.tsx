@@ -4,6 +4,7 @@ import { createRegistration } from "@/app/(frontend)/actions";
 import { useActionState, useEffect } from "react";
 import type { RegistrationState } from "@/app/(frontend)/actions";
 import { useRegistrationStore } from "@/store/useRegistrationStore";
+import styles from "./RegistrationForm.module.css"
 
 type RegistrationFormProps = {
     eventId: number;
@@ -42,7 +43,7 @@ export default function RegistrationForm({ eventId, eventTitle }: RegistrationFo
 
     if (state.success || isRegistered) {
         return (
-            <section>
+            <section className={styles.confirmation}>
                 <h2>Du er meldt på!</h2>
                 <p>Vi gleder oss til å se deg på filmkvelden!</p>
             </section>
@@ -50,32 +51,33 @@ export default function RegistrationForm({ eventId, eventTitle }: RegistrationFo
     }
 
     return (
-        <section>
+        <section className={styles.registration}>
             <h2>Meld deg på {eventTitle}</h2>
+            <p className={styles.priceInfo}>Pris: <span className={styles.price}>50</span> kr per person</p>
 
-            <form action={formAction}>
+            <form action={formAction} className={styles.form}>
                 <input type="hidden" name="event" value={eventId} />
 
-                <div>
+                <div className={styles.field}>
                     <label htmlFor="name">Navn</label>
                     <input type="text" id="name" name="name" required />
                 </div>
 
-                <div>
+                <div className={styles.field}>
                     <label htmlFor="email">E-post</label>
                     <input type="email" id="email" name="email" required />
                 </div>
 
-                <div>
+                <div className={styles.field}>
                     <label htmlFor="age">Alder</label>
                     <input type="number" id="age" name="age" min={1} required />
                 </div>
 
                 {state.message && (
-                    <p role="alert">{state.message}</p>
+                    <p  className={styles.error}>{state.message}</p>
                 )}
 
-                <button type="submit" disabled={isPending}>
+                <button type="submit" disabled={isPending} className={styles.button}>
                     {isPending ? "Registrerer..." : "Registrer påmelding"}
                     </button>
             </form>
