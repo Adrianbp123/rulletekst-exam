@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import ReviewFactBox from "@/components/reviews/ReviewFactBox";
+import styles from "@/components/shared/DetailPage.module.css"
+import richTextStyles from "@/components/shared/RichText.module.css"
 
 type ReviewPageProps = {
     params: Promise<{ id: string }>;
@@ -44,28 +46,42 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
     const content = review.content;
 
     return (
-        <main className="container">
-            <h1>{review.title}</h1>
-            <div>
+        <main className={styles.reviewPage}>
+            <article>
+                <header className={styles.header}>
+                    <div className={`container ${styles.page}`}>
+                        <h1 className={styles.title}>{review.title}</h1>
+
+                        <div className={styles.metadata}>
                 {typeof author === "object" && author?.name && (
                     <p>Skrevet av {author.name}</p>
                 )}
+                <time dateTime={publishedAt}>{formattedDate}</time>
             </div>
 
-            {typeof coverImage === "object" && coverImage?.url && (
+            <div className={styles.reviewLayout}>
+                {typeof coverImage === "object" && coverImage?.url && (
                 <Image
                    src={coverImage.url}
                    alt={coverImage.alt || review.title}
                    width={1200}
                    height={675}
+                   className={styles.coverImage}
                 />
             )}
-            
+
             <ReviewFactBox review={review} />
 
-            <RichText data={content} />
+            </div>
+                    </div>
+            </header>
 
-            <time dateTime={publishedAt}>{formattedDate}</time>
+            <div className={`container ${styles.page}`}>
+
+            <RichText data={content} className={richTextStyles.content} />
+
+            </div>
+            </article>
         </main>
     )
 }

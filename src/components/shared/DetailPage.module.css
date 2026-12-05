@@ -36,8 +36,29 @@
   margin-top: 1rem;
 }
 
+
+
+/* Filmanmeldelsesdetaljer */
+
+.reviewLayout {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+
+.reviewPage .coverImage {
+    margin-top: 0;
+}
+
 @media (min-width: 768px) {
-  .title {
+
+    .title {
     font-size: var(--text-4xl);
   }
+
+    .reviewLayout {
+        grid-template-columns: 3fr 2fr;
+        align-items: start;
+    }
 }
