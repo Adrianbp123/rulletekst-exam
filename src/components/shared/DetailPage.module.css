@@ -41,14 +41,20 @@
 /* Filmanmeldelsesdetaljer */
 
 .reviewLayout {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 1.5rem;
     margin-top: 1.5rem;
+    justify-content: center;
 }
 
 
 .reviewPage .coverImage {
     margin-top: 0;
+    margin-inline: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    max-width: 300px;
 }
 
 @media (min-width: 768px) {
@@ -58,7 +64,7 @@
   }
 
     .reviewLayout {
-        grid-template-columns: 3fr 2fr;
-        align-items: start;
+        flex-direction: row;
+        align-items: flex-start;
     }
 }
