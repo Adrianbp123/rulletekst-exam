@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import RegistrationForm from "@/components/events/RegistrationForm";
+import richTextStyles from "@/components/shared/RichText.module.css";
+import styles from "@/components/shared/DetailPage.module.css";
 
 type EventPageProps = {
     params: Promise<{ id: string }>;
@@ -48,28 +50,43 @@ export default async function EventPage({ params }: EventPageProps) {
     const location = event.location;
 
     return (
-        <main className="container">
-            <h1>{event.title}</h1>
+        <main>
+            <article>
+                <header>
+                    {typeof coverImage === "object" && coverImage?.url && (
+                        <div className={styles.eventHero}>
+                <Image
+                   src={coverImage.url}
+                   alt={coverImage.alt || event.title}
+                   fill
+                   sizes="100vw"
+                   className={styles.eventHeroImage}
+                />
+                </div>
+            )}
 
-            <div>
+            <div className={`container ${styles.eventHeading}`}>
+            <h1 className={styles.title}>{event.title}</h1>
+
+            <div className={styles.metadata}>
                 <time dateTime={eventDate}>{formattedDate}</time>
                 <p>Sted: {location}</p>
 
                 {typeof organizer === "object" && organizer?.name && (
                     <p>Arrangør: {organizer.name}</p>
                 )}
+                </div>
             </div>
+            </header>
 
-            {typeof coverImage === "object" && coverImage?.url && (
-                <Image
-                   src={coverImage.url}
-                   alt={coverImage.alt || event.title}
-                   width={1200}
-                   height={675}
-                />
-            )}
-            <RichText data={description} />
+            <div className={`container ${styles.page}`}>
+
+            
+            <RichText data={description}
+            className={richTextStyles.content} />
             <RegistrationForm eventId={event.id} eventTitle={event.title}/>
+            </div>
+            </article>
         </main>
     )
 }
