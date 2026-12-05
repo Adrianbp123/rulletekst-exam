@@ -1,0 +1,33 @@
+.intro {
+    margin-block: 2.5rem;
+}
+
+.heading {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.icon {
+    width: 28px;
+    height: 28px;
+    color: var(--primary-hover);
+    
+}
+
+.intro p {
+    color: var(--muted-text);
+    max-width: 650px;
+}
+
+@media (min-width: 768px) {
+    .intro {
+        margin-bottom: 3rem;
+    }
+
+    .icon {
+        width: 42px;
+        height: 42px;
+    }
+}
