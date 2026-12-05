@@ -3,6 +3,7 @@ import config from "@payload-config";
 import ContentGrid from "@/components/shared/ContentGrid";
 import ArticleCard from "@/components/articles/ArticleCard";
 import PageIntro from "@/components/shared/PageIntro";
+import { Newspaper } from "lucide-react";
 
 
 /**
@@ -23,6 +24,7 @@ export default async function ArticlesPage() {
             <PageIntro
             title="Artikler fra RulleTekst"
             description="Utforsk filmens verden gjennom spennende artikler hos RulleTekst"
+            icon={Newspaper}
             />
 
             {articles.docs.length === 0 ? (
