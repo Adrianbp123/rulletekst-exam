@@ -1,0 +1,24 @@
+.content {
+    max-width: 1000px;
+    margin-inline: auto;
+    line-height: 1.5;
+}
+
+.content p {
+    margin-bottom: 1rem;
+}
+
+.content h2,
+.content h3,
+.content h4 {
+    margin-block: 1.5rem;
+}
+
+
+.content a {
+    color: var(--primary-color);
+}
+
+.content a:hover {
+    color: var(--primary-hover);
+}
