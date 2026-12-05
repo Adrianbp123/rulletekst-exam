@@ -2,6 +2,8 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import ContentGrid from "@/components/shared/ContentGrid";
 import EventCard from "@/components/events/EventCard";
+import PageIntro from "@/components/shared/PageIntro";
+import { Popcorn } from "lucide-react";
 
 /**
  * Henter og viser en oversikt over filmkveldene.
@@ -18,7 +20,11 @@ export default async function EventsPage() {
 
     return (
         <main className="container">
-            <h1>Filmkvelder</h1>
+            <PageIntro
+            title="Filmkvelder hos RulleTekst"
+            description="Del gode filmopplevelser og bli kjent med andre filmentusiaster"
+            icon={Popcorn}
+            />
 
             {events.docs.length === 0 ? (
                 <p>Ingen filmkvelder er opprettet enda.</p>
