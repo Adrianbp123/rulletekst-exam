@@ -44,7 +44,7 @@ export default function HeroBanner({ block }: HeroBannerProps) {
 
                 <Link
                    href={`/events/${eventId}`}
-                   className={styles.button}
+                   className="primary-button"
                 >
                     Les mer om filmkvelden
                 </Link>

@@ -77,7 +77,7 @@ export default function RegistrationForm({ eventId, eventTitle }: RegistrationFo
                     <p  className={styles.error}>{state.message}</p>
                 )}
 
-                <button type="submit" disabled={isPending} className={styles.button}>
+                <button type="submit" disabled={isPending} className="primary-button">
                     {isPending ? "Registrerer..." : "Registrer påmelding"}
                     </button>
             </form>

@@ -48,24 +48,7 @@
     margin-bottom: 1.5rem;
 }
 
-.button {
-    display: inline-block;
-    background-color: var(--primary-color);
-    color: var(--text-color);
-    padding: 0.8rem 1.5rem;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 28px 42px 30px 32px;;
 
-    transition: 0.3s ease;
-}
-
-.button:hover {
-    background-color: var(--primary-hover);
-
-    transform: scale(1.05);
-    border-radius: 40px 30px 36px 32px;
-}
 
 @media (min-width: 768px) {
 

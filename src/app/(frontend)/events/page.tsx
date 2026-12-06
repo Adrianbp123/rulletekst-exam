@@ -10,7 +10,6 @@ import { Popcorn } from "lucide-react";
  * 
  * @returns JSX for filmkveldoversikten.
  */
-
 export default async function EventsPage() {
     const payload = await getPayload({ config });
 
@@ -19,6 +18,7 @@ export default async function EventsPage() {
     });
 
     return (
+        
         <main className="container">
             <PageIntro
             title="Filmkvelder hos RulleTekst"

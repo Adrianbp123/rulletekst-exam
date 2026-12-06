@@ -14,7 +14,7 @@ export const Registrations: CollectionConfig = {
     },
 
     access: {
-        create: () => true,
+        create: ({ req }) => Boolean(req.user),
     },
 
     fields: [
