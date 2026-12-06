@@ -4,20 +4,36 @@ import ContentGrid from "@/components/shared/ContentGrid";
 import ArticleCard from "@/components/articles/ArticleCard";
 import PageIntro from "@/components/shared/PageIntro";
 import { Newspaper } from "lucide-react";
+import Pagination from "@/components/shared/Pagination";
+
+type ArticlesPageProps = {
+    searchParams: Promise <{
+        page?:string;
+    }>;
+};
 
 
 /**
- * Viser en oversikt over artikler fra Payload CMS.
+ * Viser en oversikt over artikler fra Payload med paginering.
  * Henter artiklene og viser en melding dersom ingen finnes.
  * 
+ * @param props.searchParams URL-parametere som inneholder sidetallet.
  * @returns JSX for artikkeloversikten.
  */
-export default async function ArticlesPage() {
+export default async function ArticlesPage({ searchParams }: ArticlesPageProps) {
+    const { page } = await searchParams;
+
+    const parsedPage = Number(page);
+    const pageNumber =
+    Number.isSafeInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+
     const payload = await getPayload({ config });
 
     const articles = await payload.find({
         collection: "articles",
         sort: "-publishedAt",
+        page: pageNumber,
+        limit: 3,
     });
 
     return (
@@ -37,6 +53,16 @@ export default async function ArticlesPage() {
                     ))}
                 </ContentGrid>
         )}
+
+        {articles.totalPages > 1 && (
+            <Pagination
+            page={pageNumber}
+            hasNext={articles.hasNextPage}
+            hasPrevious={articles.hasPrevPage}
+            basePath="/articles"
+            />
+        )}
+
         </main>
     );
 }
