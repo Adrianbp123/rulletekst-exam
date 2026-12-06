@@ -15,6 +15,7 @@ export default async function EventsPage() {
 
     const events = await payload.find({
         collection: "events",
+        sort: "eventDate",
     });
 
     return (
