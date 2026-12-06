@@ -16,7 +16,8 @@ export default async function ArticlesPage() {
     const payload = await getPayload({ config });
 
     const articles = await payload.find({
-        collection: "articles"
+        collection: "articles",
+        sort: "-publishedAt",
     });
 
     return (

@@ -15,6 +15,7 @@ export default async function ReviewsPage() {
 
     const reviews = await payload.find({
         collection: "reviews",
+        sort: "-publishedAt",
     });
 
     return (
