@@ -107,6 +107,27 @@ button {
   cursor: pointer;
 }
 
+.primary-button {
+    display: inline-block;
+    text-align: center;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 28px 42px 30px 32px;;
+    border: none;
+
+    transition: 0.3s ease;
+}
+
+.primary-button:hover {
+    background-color: var(--primary-hover);
+
+    transform: scale(1.05);
+    border-radius: 40px 30px 36px 32px;
+}
+
 img {
   display: block;
   max-width: 100%;
