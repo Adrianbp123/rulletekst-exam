@@ -34,8 +34,7 @@
 .category {
     display: block;
     font-size: var(--text-sm);
-    font-weight: 600;
-    text-transform: uppercase;
+    font-family: var(--font-bungee);
     margin-bottom: 0.75rem;
 }
 

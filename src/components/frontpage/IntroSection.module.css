@@ -15,12 +15,11 @@
 }
 
 .label {
+    font-family: var(--font-bungee);
     display: block;
     font-size: var(--text-sm);
-    font-weight: 600;
-    text-transform: uppercase;
     margin-bottom: 0.8rem;
-    color: var(--primary-color);
+    color: var(--label-color);
 }
 
 .title {

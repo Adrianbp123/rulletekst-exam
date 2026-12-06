@@ -3,7 +3,7 @@ import ReviewCard from "../reviews/ReviewCard"
 import ContentGrid from "../shared/ContentGrid"
 import styles from "./FrontPageSection.module.css"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { Clapperboard } from "lucide-react"
 
 type ReviewsSectionProps = {
     block: ReviewsBlockType;
@@ -24,7 +24,7 @@ export default function ReviewsSection({ block }: ReviewsSectionProps) {
             <div className={styles.sectionHeader}>
             <h2 className={styles.title}>{title}</h2>
             <Link href="/reviews" className={styles.link}>Se alle filmanmeldelser
-            <ArrowRight size={20} aria-hidden="true" />
+            <Clapperboard size={20} aria-hidden="true" className={styles.clapperboard} />
             </Link>
             </div>
 

@@ -14,10 +14,11 @@
 
 .logo {
     font-size: var(--text-2xl);
-    font-weight: 800;
+    font-family: var(--font-bungee);
     text-decoration: none;
     color: var(--text-color);
 }
+
 
 .nav {
 

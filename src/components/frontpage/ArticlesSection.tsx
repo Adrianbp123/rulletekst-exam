@@ -3,7 +3,7 @@ import ArticleCard from "../articles/ArticleCard";
 import ContentGrid from "../shared/ContentGrid";
 import styles from "./FrontPageSection.module.css"
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { Newspaper } from "lucide-react";
 
 type ArticlesSectionProps = {
     block: ArticlesBlockType;
@@ -24,7 +24,7 @@ export default function ArticlesSection({ block }: ArticlesSectionProps) {
              <div className={styles.sectionHeader}>
             <h2 className={styles.title}>{title}</h2>
             <Link href="/articles" className={styles.link}>Se alle artikler
-            <ArrowRight size={20} aria-hidden="true" />
+            <Newspaper size={20} aria-hidden="true" className={styles.newspaper} />
             </Link>
             </div>
 

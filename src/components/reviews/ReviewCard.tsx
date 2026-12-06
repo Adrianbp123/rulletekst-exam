@@ -49,7 +49,7 @@ export default function ReviewCard({ review }: ReviewCardProps) {
                 <h2 className={styles.title}>{review.title}</h2>
                 <p className={styles.rating}>
                     <DiceIcon size={26} aria-hidden="true" />
-                    Terningkast: {review.rating}/6
+                    Terningkast: <span className={styles.number}>{review.rating}/6</span>
                     </p>
             </div>
             </Link>

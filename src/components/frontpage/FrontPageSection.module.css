@@ -11,7 +11,6 @@
 }
 
 .sectionHeader a {
-    font-weight: 500;
     text-decoration: none;
 }
 
@@ -19,7 +18,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    transition: 0.6s ease;
+    font-weight: 600;
+    transition: 0.3s ease;
 }
 
 
@@ -28,13 +28,19 @@
     transition: transform 0.6s ease
 }
 
-.link:hover svg {
-    transform: rotate(-405deg);
+.link:hover .clapperboard {
+    transform: rotate(-20deg) scale(1.2);
+}
+
+.link:hover .newspaper {
+    transform: rotate(15deg) scale(1.2);
 }
 
 .link:hover {
-    color: var(--primary-hover);
+    color: var(--label-color);
 }
+
+
 
 @media (min-width: 768px) {
     .sectionHeader {

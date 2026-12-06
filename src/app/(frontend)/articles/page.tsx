@@ -33,7 +33,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
         collection: "articles",
         sort: "-publishedAt",
         page: pageNumber,
-        limit: 3,
+        limit: 6,
     });
 
     return (

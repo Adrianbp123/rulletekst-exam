@@ -36,11 +36,14 @@
     gap: 0.8rem;
     font-size: var(--text-2xl);
     font-weight: 700;
+    font-family: var(--font-bungee);
 }
 
 .rating svg {
     color: var(--primary-hover);
 }
+
+
 
 .cast ul {
     list-style: none;
