@@ -1,14 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./Header.module.css";
 
 /**
- * Felles header.
+ * Viser felles header med navigasjon.
  */
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow ="";
+    };
+  }, [isMenuOpen]);
+
+
+
   const closeMenu = () => {
     setIsMenuOpen(false);
   };
