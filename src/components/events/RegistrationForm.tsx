@@ -43,7 +43,7 @@ export default function RegistrationForm({ eventId, eventTitle }: RegistrationFo
 
     if (state.success || isRegistered) {
         return (
-            <section className={styles.confirmation}>
+            <section className={styles.confirmation} role="status">
                 <h2>Du er meldt på!</h2>
                 <p>Vi gleder oss til å se deg på filmkvelden!</p>
             </section>
@@ -74,7 +74,7 @@ export default function RegistrationForm({ eventId, eventTitle }: RegistrationFo
                 </div>
 
                 {state.message && (
-                    <p  className={styles.error}>{state.message}</p>
+                    <p  className={styles.error} role="alert">{state.message}</p>
                 )}
 
                 <button type="submit" disabled={isPending} className="primary-button">
