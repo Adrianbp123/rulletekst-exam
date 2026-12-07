@@ -68,7 +68,7 @@
 }
 
 .nav a:hover {
-    color: var(--text-hover)
+    color: var(--label-color);
 }
 
 

@@ -59,7 +59,7 @@ export async function createRegistration(
 try {
     const payload = await getPayload({ config });
 
-    const exsistingRegistration = await payload.find({
+    const existingRegistration = await payload.find({
     collection: "registrations",
     where: {
         and: [
@@ -78,7 +78,7 @@ try {
     limit: 1,
     });
 
-    if (exsistingRegistration.docs.length > 0) {
+    if (existingRegistration.docs.length > 0) {
         return {
             success: false,
             message: "Du er allerede påmeldt denne filmkvelden."
