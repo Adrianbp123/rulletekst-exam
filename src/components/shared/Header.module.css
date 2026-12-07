@@ -1,171 +1,161 @@
 .header {
-    position: relative;
-    z-index: 100;
+  position: relative;
+  z-index: 100;
 
-    background-color: var(--secondary-color);
-    padding-block: 1rem;
+  background-color: var(--secondary-color);
+  padding-block: 1rem;
 }
 
 .headerContent {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .logo {
-    font-size: var(--text-2xl);
-    font-family: var(--font-bungee);
-    text-decoration: none;
-    color: var(--text-color);
+  font-size: var(--text-2xl);
+  font-family: var(--font-bungee);
+  text-decoration: none;
+  color: var(--text-color);
 }
 
-
 .nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 200;
 
-    position: fixed;
-    top: 0;
-    right: 0;
-    z-index: 200;
+  width: min(320px, 85vw);
+  height: 100dvh;
 
-    width: min(320px, 85vw);
-    height: 100dvh;
+  background-color: var(--secondary-color);
 
-    background-color: var(--secondary-color);
+  transform: translateX(100%);
+  visibility: hidden;
 
-    transform: translateX(100%);
-    visibility: hidden;
-
-    transition:
+  transition:
     transform 0.3s ease,
     visibility 0.3s;
 
-    overflow-y: auto;
+  overflow-y: auto;
 }
 
-
 .nav.open {
-    transform: translateX(0);
-    visibility: visible;
+  transform: translateX(0);
+  visibility: visible;
 }
 
 .nav ul {
-    display: flex;
-    flex-direction: column;
-    list-style: none;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
 
-    padding: 5rem 1.5rem 1.5rem;
+  padding: 5rem 1.5rem 1.5rem;
 }
 
 .nav a {
-    display: block;
-    padding-block: 1.25rem;
-    text-decoration: none;
-    font-size: var(--text-lg);
-    font-weight: 500;
+  display: block;
+  padding-block: 1.25rem;
+  text-decoration: none;
+  font-size: var(--text-lg);
+  font-weight: 500;
 
-    border-bottom: 1px solid var(--decorative-color);
-    transition: color 0.2s ease;
+  border-bottom: 1px solid var(--decorative-color);
+  transition: color 0.2s ease;
 }
 
 .nav a:hover {
-    color: var(--label-color);
+  color: var(--label-color);
 }
 
 .nav a.active {
-    font-family: var(--font-nabla);
+  font-family: var(--font-nabla);
 }
 
-
-
 .overlay {
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.35);
-    z-index: 10;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.35);
+  z-index: 10;
 }
 
 /* HAMBURGER MENY */
 
 .menuButton {
-    width: 44px;
-    height: 44px;
+  width: 44px;
+  height: 44px;
 
-    position: relative;
-    z-index: 250;
+  position: relative;
+  z-index: 250;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
 
-    background: none;
-    color: var(--text-color);
-    border: none;
-    cursor: pointer;
+  background: none;
+  color: var(--text-color);
+  border: none;
+  cursor: pointer;
 }
 
 .hamburgerLine {
-    width: 24px;
-    height: 2px;
-    background-color: currentColor;
-    border-radius: 2px;
+  width: 24px;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 2px;
 
-    transition: 
+  transition:
     transform 0.3s ease,
     opacity 0.3s ease;
 }
 
 .menuButton[aria-expanded="true"] .hamburgerLine:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
+  transform: translateY(7px) rotate(45deg);
 }
 
 .menuButton[aria-expanded="true"] .hamburgerLine:nth-child(2) {
-    opacity: 0;
+  opacity: 0;
 }
 
 .menuButton[aria-expanded="true"] .hamburgerLine:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-7px) rotate(-45deg);
 }
 
-
-
 @media (min-width: 768px) {
-
-    .nav a.active {
+  .nav a.active {
     text-decoration: underline;
     text-decoration-color: var(--label-color);
     text-underline-offset: 4px;
+  }
 
-    }
+  .nav {
+    position: static;
 
-    .nav {
-        position: static;
+    width: auto;
+    height: auto;
 
-        width: auto;
-        height: auto;
+    transform: none;
+    visibility: visible;
+  }
 
-        transform: none;
-        visibility: visible;
-    }
+  .nav ul {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    padding: 0;
+  }
 
-    .nav ul {
-        flex-direction: row;
-        align-items: center;
-        gap: 2rem;
-        padding: 0;
-    }
+  .nav a {
+    padding: 0;
+    border: none;
+    text-decoration: none;
+    font-size: var(--text-base);
+  }
 
-    .nav a {
-        padding: 0;
-        border: none;
-        text-decoration: none;
-        font-size: var(--text-base);
-    }
-
-    .menuButton,
-    .overlay {
-        display: none;
-    }
-
+  .menuButton,
+  .overlay {
+    display: none;
+  }
 }

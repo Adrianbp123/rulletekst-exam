@@ -9,7 +9,7 @@ type ArticleCardProps = {
 
 /**
  * Viser et artikkelkort med informasjon fra Payload CMS.
- * 
+ *
  * @param props.article Artikkelen som skal vises.
  * @returns JSX for artikkelkortet.
  */
@@ -18,24 +18,22 @@ export default function ArticleCard({ article }: ArticleCardProps) {
 
   return (
     <article className={styles.card}>
-        <Link href={`/articles/${article.id}`} className={styles.link}>
-      {typeof coverImage === "object" && coverImage?.url && (
-        <Image
-          className={styles.image}
-          src={coverImage.url}
-          alt={coverImage.alt || article.title}
-          width={600}
-          height={400}
-        />
-      )}
+      <Link href={`/articles/${article.id}`} className={styles.link}>
+        {typeof coverImage === "object" && coverImage?.url && (
+          <Image
+            className={styles.image}
+            src={coverImage.url}
+            alt={coverImage.alt || article.title}
+            width={600}
+            height={400}
+          />
+        )}
 
-   
-
-      <div className={styles.content}>
-        <span className={styles.category}>Artikkel</span>
-        <h2 className={styles.title}>{article.title}</h2>
-        <p className={styles.subtitle}>{article.subtitle}</p>
-      </div>
+        <div className={styles.content}>
+          <span className={styles.category}>Artikkel</span>
+          <h2 className={styles.title}>{article.title}</h2>
+          <p className={styles.subtitle}>{article.subtitle}</p>
+        </div>
       </Link>
     </article>
   );
