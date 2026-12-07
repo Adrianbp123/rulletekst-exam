@@ -37,3 +37,6 @@ postgres.env
 
 # SQLite databases
 *.db
+
+# Databaseeksport
+/database/

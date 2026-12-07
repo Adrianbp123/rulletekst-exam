@@ -1,43 +1,104 @@
-# Payload CMS + Docker starterprosjekt (versjon 1.1.0)
+# Rulletekst
 
-Dette repositoryet inneholder en tilpasset variant av Payload sin starter-template, der vi bruker Docker til å lage en PostgreSQL-database i en container. Dette gjør at det er raskt og enkelt å komme i gang med prosjektet. I tillegg kan Docker brukes til å lage produksjonsklare containere, slik at når du skal ut i produksjon med det du har laget, er det enkelt å komme i gang.
+## Om Rulletekst
 
-Du må ha Docker Desktop, eventuelt Docker Engine om du kjører Linux, installert på din maskin for å bygge og kjøre dette prosjektet. Du må fylle ut alle miljøvariablene nevnt i `.env.example` for at dette skal fungere; for kjøring lokalt på din egen maskin kan du lage en fil kalt `.env`, mens for produksjonssetting bør du bruke hostingplattformens foretrukne måte å legge inn miljøvariabler. 
+Rulletekst er en nettside for en fiktiv filmklubb hvor besøkende kan lese artikler, filmanmeldelser og melde seg på filmkvelder. Prosjektet er utviklet som en eksamensoppgave med Next.js, TypeScript, CSS Modules og Payload CMS.
 
+## Funksjonalitet
 
-## Instruksjoner
+- Forside med innhold som kan endres og flyttes på gjennom Payload CMS.
+- Oversikt over artikler med tilhørende detaljsider.
+- Oversikt over filmanmeldelser med tilhørende detaljsider.
+- Paginering av artikler og filmanmeldelser.
+- Oversikt over kommende filmkvelder.
+- Påmelding til filmkvelder med validering og kontroll av dobbeltpåmelding.
+- Administrasjon av innhold, brukere og påmeldinger gjennom Payload CMS.
+- Responsivt design utviklet mobile-first.
 
-### Starte et prosjekt basert på denne starteren
+## Teknologier
 
-**Du skal ikke bruke `git clone` for å laste ned denne starteren!** For å ta utgangspunkt i dette prosjektet når du lager et nytt Payload CMS-prosjekt, gjør følgende:
+- Next.js
+- React
+- TypeScript
+- CSS Modules
+- Payload CMS
+- PostgreSQL
+- Docker
+- Zustand
+- Lucide React
 
-+ Åpne terminalen din og lag deg en mappe der du ønsker at prosjektet skal ligge. F.eks: `mkdir mitt-payload-prosjekt`
-+ Naviger deg inn i mappen. F.eks: `cd mitt-payload-prosjekt`
-+ Kjør følgende kommando for å kopiere filene fra starteren inn i ditt eget prosjekt: `npx degit vegarcodes/payload-cms-docker-starter`
-+ Sjekk at filene nå ligger i mappen du laget. F.eks: `ls -la`
-+ Herfra kan du starte et git-repository med `git init` og sjekke det inn på GitHub på vanlig måte.
+## Installasjon og kjøring
 
-### Jobbe med prosjektet lokalt
+For å kjøre prosjektet må Node.js, npm og Docker være installert.
 
-Når du skal jobbe med prosjektet på din egen maskin, skal du bruke Docker til å starte databasecontaineren, og Node.js + npm til å starte Payload CMS-applikasjonen.
+1. Pakk ut ZIP-filen og åpne prosjektmappen i terminalen.
 
-+ Før du begynner må du ha laget en `.env`-fil og installert avhengigheter med `npm install`.
-+ Naviger deg til prosjektmappa i terminalen din.
-+ Kjør kommandoen `docker compose up -d` for å starte databasecontaineren. Denne lages automatisk hvis den ikke finnes fra før. For å stoppe databasecontaineren, kjør `docker compose down`.
-+ Når databasecontaineren har startet, kan du kjøre `npm run dev` for å starte Payload CMS sin utviklingsserver. Når denne kjører, kan du starte å jobbe med koding og utvikling som du vanligvis gjør i et Next.js-prosjekt.
+2. Installer prosjektets avhengigheter:
 
-### Lag et produksjonsbygg
+   ```bash
+   npm install
+   ```
 
-For å lage et produksjonsbygg som kjører i en container, skal du bruke kommandoen `docker compose -f compose.production.yaml` slik at den bruker riktig Compose-fil. Når du skal bygge for deployment på en server, må du lese dokumentasjonen til hostingplattformen du bruker slik at du sikrer at den leser riktig Compose-fil: i produksjon skal du ikke bruke `compose.yaml`, men `compose.production.yaml`.
+3. Opprett en `.env`-fil basert på `.env.example` i prosjektets rotmappe.
 
-### Kjør migrasjoner
+   Fyll inn miljøvariablene. Følgende verdier kan brukes:
 
-Når du har gjort endringer i content collections, må du lage en migrasjonsfil slik at applikasjonen vet hvordan den skal gjøre endringer i databasen for å matche dette. Kjør kommandoen `npm run migrate:create` for å lage en migrasjonsfil. Migrasjoner blir kjørt automatisk i produksjon når containeren starter på nytt, hvis den ser at det er behov for dette.
+   ```env
+   PAYLOAD_SECRET=valgfri-lang-hemmelig-nokkel
+   POSTGRES_USER=rulletekst
+   POSTGRES_PASSWORD=rulletekst123
+   POSTGRES_DB=rulletekstdb
 
-Les mer i [Payloads dokumentasjon om migrasjoner](https://payloadcms.com/docs/database/migrations), spesielt avsnittet om arbeidsflyten når man jobber mot en Postgres-database, for mer informasjon om hvordan det er lurt å lage og kjøre migrasjoner.
+   DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost:5432/${POSTGRES_DB}
+   ```
 
-## Forskjeller mellom versjon 1.0.0 og 1.1.0
+4. Sørg for at Docker kjører og start databasen:
 
-Dersom du går inn i `package.json` kan du se hvilken versjon av starteren du kjører, forutsatt at du ikke har endret dette feltet selv.
+```bash
+docker compose up -d
+```
 
-Hvis du kjører en starter som har versjon 1.0.0, og du vil oppgradere til 1.1.0, se på filene `compose.yaml` og `.env.example` for å se hvilke endringer som er gjort. `compose.yaml` er betraktelig mindre i den nye versjonen, mens `.env.example` inneholder en miljøvariabel du bare skal kopiere uten å endre. Utover dette skal prosjektet fungere likt.
+5. Vent til databasen har startet og importer databaseeksporten:
+
+```bash
+   docker compose exec -T postgres sh -c 'pg_restore --exit-on-error --no-owner --no-privileges -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < database/backup.dump
+```
+
+Dette skal kun gjøres en gang i en tom database.
+
+6. Start utviklingsserveren:
+
+```bash
+   npm run dev
+```
+
+7. Åpne `http://localhost:3000`i nettleseren.
+
+## Payload CMS og database
+
+Rulletekst bruker Payload CMS til å administrere innholdet på nettsiden.
+
+Adminpanelet er tilgjengelig på `http://localhost:3000/admin`.
+
+Prosjektet bruker PostgreSQL som database, som kjøres gjennom Docker.
+
+Databaseeksporten ligger i `database/backup.dump` og inneholder eksisterende innhold, databasestruktur og migrasjonshistorikk.
+
+Opplastede bilder ligger i `media/`-mappen.
+
+## Kilder og hjelpemidler
+
+Prosjektet tar utgangspunkt i denne startmalen:
+
+- https://github.com/vegarcodes/payload-cms-docker-starter
+
+- Kodeeksempler fra Goxtad Akademiet
+- https://developer.mozilla.org
+- https://nextjs.org/docs
+- https://payloadcms.com/docs
+- https://lucide.dev
+- https://fonts.google.com
+
+AI har blitt brukt som sparringspartner og til hjelp med feilsøking, kodeeksempler og forståelse av kode.
+
+Tekstinnholdet i artikler, filmanmeldelser og filmkvelder er AI generert.
