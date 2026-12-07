@@ -38,11 +38,17 @@
 
 
 .content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
     padding: 1.25rem;
 }
 
 
 .link {
+   display: flex;
+   flex-direction: column;
+   height: 100%;
     text-decoration: none;
     color: inherit;
 }
@@ -61,6 +67,7 @@
     align-items: center;
     gap: 0.5rem;
     font-size: var(--text-sm);
+    margin-top: auto;
 }
 
 .number {
