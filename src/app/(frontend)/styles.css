@@ -1,21 +1,22 @@
 :root {
   /* FARGER */
-  --bg-color: #0D0D0D;
-  --card-color: #1B171A;
+  --bg-color: #0d0d0d;
+  --card-color: #1b171a;
 
-  --primary-color: #8C1C45;
-  --primary-hover: #8C3063;
+  --primary-color: #8c1c45;
+  --primary-hover: #8c3063;
+  --label-color: #d17a9e;
 
   --secondary-color: #401531;
   --decorative-color: #735851;
 
-  --text-color: #F2E8E5;
-  --muted-text: #BDB0B5;
+  --text-color: #f2e8e5;
+  --muted-text: #bdb0b5;
 
   /* FONT */
   --text-font: var(--font-onest), sans-serif;
 
-/* SKRIFTSTØRRELSER MOBIL */
+  /* SKRIFTSTØRRELSER MOBIL */
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
@@ -36,8 +37,6 @@
     --text-4xl: 3.5rem;
   }
 }
-
-
 
 * {
   box-sizing: border-box;
@@ -108,24 +107,24 @@ button {
 }
 
 .primary-button {
-    display: inline-block;
-    text-align: center;
-    background-color: var(--primary-color);
-    color: var(--text-color);
-    padding: 0.8rem 1.5rem;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 28px 42px 30px 32px;;
-    border: none;
+  display: inline-block;
+  text-align: center;
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 28px 42px 30px 32px;
+  border: none;
 
-    transition: 0.3s ease;
+  transition: 0.3s ease;
 }
 
 .primary-button:hover {
-    background-color: var(--primary-hover);
+  background-color: var(--label-color);
 
-    transform: scale(1.05);
-    border-radius: 40px 30px 36px 32px;
+  transform: scale(1.05);
+  border-radius: 40px 30px 36px 32px;
 }
 
 img {

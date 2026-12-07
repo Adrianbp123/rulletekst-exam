@@ -1,26 +1,27 @@
 .main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 1rem;
-    padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 2rem;
 }
 
 .main h1 {
-    color: var(--primary-color);
+  color: var(--label-color);
+  font-family: var(--font-bungee);
 }
 
 .main p {
-    color: var(--muted-text);
+  color: var(--muted-text);
 }
 
 .main a {
-    color: var(--primary-color);
-    font-weight: 600;
+  color: var(--label-color);
+  font-weight: 600;
 }
 
 .main a:hover {
-    color: var(--primary-hover);
+  color: var(--primary-hover);
 }
