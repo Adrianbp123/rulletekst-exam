@@ -71,6 +71,10 @@
     color: var(--label-color);
 }
 
+.nav a.active {
+    font-family: var(--font-nabla);
+}
+
 
 
 .overlay {
@@ -127,6 +131,13 @@
 
 
 @media (min-width: 768px) {
+
+    .nav a.active {
+    text-decoration: underline;
+    text-decoration-color: var(--label-color);
+    text-underline-offset: 4px;
+
+    }
 
     .nav {
         position: static;

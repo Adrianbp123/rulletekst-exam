@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import styles from "./Header.module.css";
+import { usePathname } from "next/navigation";
 
 /**
  * Viser felles header med navigasjon.
  */
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
@@ -50,22 +52,42 @@ export default function Header() {
       >
         <ul>
           <li>
-            <Link href="/" onClick={closeMenu}>
+            <Link 
+            href="/" 
+            onClick={closeMenu}
+            className={pathname === "/" ? styles.active : ""}
+            aria-current={pathname === "/" ? "page" : undefined}
+            >
               Forside
             </Link>
           </li>
           <li>
-            <Link href="/articles" onClick={closeMenu}>
+            <Link 
+            href="/articles" 
+            onClick={closeMenu}
+            className={pathname.startsWith("/articles") ? styles.active : ""}
+            aria-current={pathname === "/articles" ? "page" : undefined}
+            >
               Artikler
             </Link>
           </li>
           <li>
-            <Link href="/reviews" onClick={closeMenu}>
+            <Link 
+            href="/reviews"
+            onClick={closeMenu}
+            className={pathname.startsWith("/reviews") ? styles.active : ""}
+            aria-current={pathname === "/reviews" ? "page" : undefined}
+            >
               Filmanmeldelser
             </Link>
           </li>
           <li>
-            <Link href="/events" onClick={closeMenu}>
+            <Link 
+            href="/events"
+            onClick={closeMenu}
+            className={pathname.startsWith("/events") ? styles.active : ""}
+            aria-current={pathname === "/events" ? "page" : undefined}
+            >
               Filmkvelder
             </Link>
           </li>
